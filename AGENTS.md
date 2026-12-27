@@ -45,10 +45,10 @@ resources page. Don't reword it.
 | `npm run format:check`     | Checks formatting without changing files                        |
 
 CI runs on every push and pull request: it lints the whole repository, builds
-and tests the library, and runs the docs site's and API extractor's tests. On
-pull requests it also checks commit messages with commitlint. Vercel builds
-the docs site itself. Node 22 runs the `.mts` scripts directly, with no build
-step.
+and tests the library, and
+runs the docs site's and API extractor's tests. On pull requests it also
+checks commit messages with commitlint. Vercel builds the docs site itself.
+Node 22 runs the `.mts` scripts directly, with no build step.
 
 `npm install` sets up two Git hooks with husky: pre-commit runs `eslint --fix`
 and then Prettier on the staged files, and commit-msg checks the message with
@@ -133,8 +133,9 @@ its Design System URL.
   `hidden="until-found"`.
 - Put a component's template in its own `.html` file with `templateUrl`.
   Keep it inline only when it is a single line, such as `<ng-content />`.
-- Don't set `changeDetection`: OnPush is the default in Angular 22, which
-  the library requires.
+- Set `changeDetection: ChangeDetectionStrategy.OnPush` on every component.
+  It's the default in Angular 22 but not in Angular 21, which the library
+  also supports. Lint enforces it.
 - Form fields are directives that provide themselves as `NGX_GOVUK_FIELD`
   and go inside `ngx-govuk-form-group`, which adds the label and hint. See
   the text input and textarea.
@@ -145,6 +146,17 @@ its Design System URL.
   error message with `contentChild(..., { descendants: false })`, places it
   with `ng-content select`, and gives it its id through an `@internal`
   signal.
+
+### Supporting two versions of Angular
+
+Every release must support all the major versions of Angular that are active
+or in long-term support (LTS), from their first release, such as 21.0.0. Don't
+raise a minimum to a later minor version, or drop a version before its LTS
+ends. See [Angular's releases page](https://angular.dev/reference/releases).
+
+The library is built with the newest version it supports, and also runs on the
+older one. Only use Angular APIs that exist in the first release of both, even
+if that means one that's deprecated.
 
 ### Public API
 
@@ -267,10 +279,12 @@ and shows as code only; its description says so.
 The supported versions of Angular and GOV.UK Frontend are in two places: the
 compatibility table in `README.md` and the Supported versions section of the
 docs site's Help and support page (`projects/website/src/app/routes/support/`).
-When the library's peer dependencies change, add an identical row to both,
-giving the ngx-govuk minor versions and the exact peer dependency ranges,
-copy the README to the library, and update the versions named on the home
-page, the Get started overview and the Installing ngx-govuk guide.
+Until 1.0.0, each has a single row for the latest 0.x release: when the
+library's peer dependencies change, update it in both with the exact ranges.
+From 1.0.0, add an identical row to both instead, giving the ngx-govuk
+versions. Then copy the README to the library, and update the versions named
+on the home page, the Get started overview, the Installing ngx-govuk guide and
+in the site's default description (`page-meta.strategy.ts` and `index.html`).
 
 ## Branches and releases
 

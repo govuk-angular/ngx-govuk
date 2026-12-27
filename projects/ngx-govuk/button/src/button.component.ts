@@ -1,8 +1,9 @@
 import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
   Component,
   DestroyRef,
   ElementRef,
-  booleanAttribute,
   inject,
   input,
 } from '@angular/core';
@@ -21,6 +22,7 @@ const DEBOUNCE_TIMEOUT_IN_MS = 1000;
   // keeps the native element and all its attributes, as a directive would.
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'a[ngxGovukButton], button[ngxGovukButton]',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './button.component.html',
   host: {
     class: 'govuk-button',

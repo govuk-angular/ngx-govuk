@@ -1,6 +1,7 @@
 import { DOCUMENT, Location } from '@angular/common';
 import {
   afterNextRender,
+  ChangeDetectionStrategy,
   Component,
   computed,
   contentChildren,
@@ -59,6 +60,7 @@ const ROUTE_MATCH: IsActiveMatchOptions = {
  */
 @Component({
   selector: 'ngx-govuk-tabs',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink],
   templateUrl: './tabs.component.html',
   host: { class: 'govuk-tabs' },

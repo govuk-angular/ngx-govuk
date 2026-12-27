@@ -1,7 +1,8 @@
 import {
+  ChangeDetectionStrategy,
   Component,
-  ElementRef,
   computed,
+  ElementRef,
   inject,
   input,
   signal,
@@ -26,6 +27,7 @@ import {
   // hidden prefix. It keeps the native `p` and all its attributes.
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'p[ngxGovukErrorMessage]',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './error-message.component.html',
   host: {
     class: 'govuk-error-message',

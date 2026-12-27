@@ -2,6 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import {
   afterEveryRender,
   afterNextRender,
+  ChangeDetectionStrategy,
   Component,
   computed,
   contentChild,
@@ -35,6 +36,7 @@ export type { NgxGovukPluralText } from 'ngx-govuk';
  */
 @Component({
   selector: 'ngx-govuk-enhanced-file-upload',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './enhanced-file-upload.component.html',
   host: {
     class: 'govuk-file-upload-wrapper',

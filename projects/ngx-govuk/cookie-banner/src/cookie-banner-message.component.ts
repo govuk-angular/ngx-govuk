@@ -1,6 +1,7 @@
 import {
   afterRenderEffect,
   booleanAttribute,
+  ChangeDetectionStrategy,
   Component,
   ElementRef,
   inject,
@@ -18,6 +19,7 @@ import {
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'div[ngxGovukCookieBannerMessage]',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './cookie-banner-message.component.html',
   host: {
     class: 'govuk-cookie-banner__message govuk-width-container',

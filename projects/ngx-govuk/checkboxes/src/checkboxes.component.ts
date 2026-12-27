@@ -1,6 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
   booleanAttribute,
+  ChangeDetectionStrategy,
   Component,
   computed,
   contentChild,
@@ -76,6 +77,7 @@ export class NgxGovukCheckboxesDivider {}
  */
 @Component({
   selector: 'ngx-govuk-checkbox',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgTemplateOutlet],
   templateUrl: './checkbox.component.html',
   host: { class: 'govuk-checkboxes__item' },
@@ -206,6 +208,7 @@ export class NgxGovukCheckbox implements ControlValueAccessor {
  */
 @Component({
   selector: 'ngx-govuk-checkboxes',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './checkboxes.component.html',
   host: {
     class: 'govuk-form-group',

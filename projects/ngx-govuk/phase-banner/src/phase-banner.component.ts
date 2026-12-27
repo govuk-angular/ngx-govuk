@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { NgxGovukTag, NgxGovukTagColour } from 'ngx-govuk/tag';
 
 /**
@@ -10,6 +10,7 @@ import { NgxGovukTag, NgxGovukTagColour } from 'ngx-govuk/tag';
  */
 @Component({
   selector: 'ngx-govuk-phase-banner',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgxGovukTag],
   templateUrl: './phase-banner.component.html',
   host: {

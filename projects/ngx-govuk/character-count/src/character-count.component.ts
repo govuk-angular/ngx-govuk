@@ -1,17 +1,18 @@
 import {
-  Component,
-  DestroyRef,
-  Renderer2,
   afterEveryRender,
   afterNextRender,
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
   computed,
   contentChild,
+  DestroyRef,
   effect,
   inject,
   input,
+  Renderer2,
   signal,
   untracked,
-  booleanAttribute,
 } from '@angular/core';
 import { NgControl } from '@angular/forms';
 import {
@@ -48,6 +49,7 @@ export type NgxGovukCountType = 'length' | 'characters' | 'words';
  */
 @Component({
   selector: 'ngx-govuk-character-count',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './character-count.component.html',
   host: {
     class: 'govuk-form-group govuk-character-count',

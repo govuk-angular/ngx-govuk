@@ -55,6 +55,22 @@ export default defineConfig(
     },
   },
 
+  // Library components, which also run on Angular 21, where OnPush isn't the default
+  {
+    files: ['projects/ngx-govuk/**/*.ts'],
+    ignores: ['**/*.spec.ts'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            "Decorator[expression.callee.name='Component']:not(:has(Property[key.name='changeDetection']))",
+          message: 'Set changeDetection to OnPush: Angular 21 needs it.',
+        },
+      ],
+    },
+  },
+
   // Demo app
   {
     files: ['projects/website/**/*.ts'],

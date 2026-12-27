@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import {
   afterNextRender,
+  ChangeDetectionStrategy,
   Component,
   computed,
   DestroyRef,
@@ -34,6 +35,7 @@ const TIMEOUT = 5000;
  */
 @Component({
   selector: 'ngx-govuk-exit-this-page',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './exit-this-page.component.html',
   host: { class: 'govuk-exit-this-page' },
   // Custom elements are inline by default; GOV.UK's styles expect a block.

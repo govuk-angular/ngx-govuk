@@ -1,5 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
   Component,
   computed,
   contentChild,
@@ -16,7 +18,6 @@ import {
   TemplateRef,
   viewChild,
   ViewContainerRef,
-  booleanAttribute,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { addErrorSummaryTarget, NgxGovukUtilsService } from 'ngx-govuk';
@@ -72,6 +73,7 @@ export class NgxGovukRadiosDivider {}
  */
 @Component({
   selector: 'ngx-govuk-radio',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgTemplateOutlet],
   templateUrl: './radio.component.html',
   host: { class: 'govuk-radios__item' },
@@ -142,6 +144,7 @@ export class NgxGovukRadio {
  */
 @Component({
   selector: 'ngx-govuk-radios',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './radios.component.html',
   host: {
     class: 'govuk-form-group',

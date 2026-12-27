@@ -1,5 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
   Component,
   computed,
   contentChild,
@@ -9,7 +11,6 @@ import {
   Renderer2,
   signal,
   untracked,
-  booleanAttribute,
 } from '@angular/core';
 import { NgxGovukUtilsService } from 'ngx-govuk';
 import { NgxGovukTextInput } from 'ngx-govuk/text-input';
@@ -31,6 +32,7 @@ import { NgxGovukErrorMessage } from 'ngx-govuk/error-message';
  */
 @Component({
   selector: 'ngx-govuk-password-input',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './password-input.component.html',
   host: {
     class: 'govuk-form-group govuk-password-input',

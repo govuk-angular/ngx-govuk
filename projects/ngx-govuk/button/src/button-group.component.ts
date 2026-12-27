@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 /**
  * Lays out buttons, and any links that go with them, side by side with the
@@ -8,6 +8,7 @@ import { Component } from '@angular/core';
  */
 @Component({
   selector: 'ngx-govuk-button-group',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [],
   templateUrl: './button-group.component.html',
   host: { class: 'govuk-button-group' },

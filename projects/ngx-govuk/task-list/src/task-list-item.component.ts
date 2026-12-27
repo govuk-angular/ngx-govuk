@@ -1,9 +1,10 @@
 import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
   Component,
   computed,
   inject,
   input,
-  booleanAttribute,
 } from '@angular/core';
 import { RouterLink, UrlTree } from '@angular/router';
 import { NgxGovukUtilsService } from 'ngx-govuk';
@@ -24,6 +25,7 @@ import { NgxGovukUtilsService } from 'ngx-govuk';
   // task is the li itself rather than an ngx-govuk- element around it.
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'li[ngxGovukTaskListItem]',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink],
   templateUrl: './task-list-item.component.html',
   host: {

@@ -1,4 +1,10 @@
-import { Component, computed, inject, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+} from '@angular/core';
 import { UrlTree } from '@angular/router';
 import { NgxGovukUtilsService } from 'ngx-govuk';
 import { NgxGovukTabs } from './tabs.component';
@@ -14,6 +20,7 @@ export type NgxGovukTabLink = string | readonly unknown[] | UrlTree;
  */
 @Component({
   selector: 'ngx-govuk-tab',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content />',
   // The element is the panel itself, which GOV.UK's CSS expects to be a block.
   // `:where` keeps the rule's specificity at 0, so GOV.UK's rule that hides

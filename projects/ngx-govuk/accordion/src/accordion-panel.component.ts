@@ -1,5 +1,12 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, computed, inject, input, model } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  model,
+} from '@angular/core';
 import { NgxGovukUtilsService } from 'ngx-govuk';
 import { NGX_GOVUK_ACCORDION } from './accordion.token';
 
@@ -11,6 +18,7 @@ import { NGX_GOVUK_ACCORDION } from './accordion.token';
  */
 @Component({
   selector: 'ngx-govuk-accordion-panel',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgTemplateOutlet],
   templateUrl: './accordion-panel.component.html',
   host: {

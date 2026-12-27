@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 /**
  * Warns users about something important, such as legal consequences of an
@@ -8,6 +8,7 @@ import { Component, input } from '@angular/core';
  */
 @Component({
   selector: 'ngx-govuk-warning-text',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './warning-text.component.html',
   host: {
     class: 'govuk-warning-text',

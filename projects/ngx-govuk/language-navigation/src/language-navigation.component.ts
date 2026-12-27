@@ -1,5 +1,10 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, input, booleanAttribute } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  input,
+} from '@angular/core';
 import { RouterLink, UrlTree } from '@angular/router';
 
 /** A language in the language navigation. */
@@ -59,6 +64,7 @@ export interface NgxGovukLanguageNavigationItem {
  */
 @Component({
   selector: 'ngx-govuk-language-navigation',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgTemplateOutlet, RouterLink],
   templateUrl: './language-navigation.component.html',
   styles: ':where(:host:not([hidden])) { display: block; }',
