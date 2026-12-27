@@ -56,6 +56,11 @@ describe('NgxGovukTabs with routes', () => {
               },
             ],
           },
+          {
+            path: 'teams/:id',
+            component: ResultsComponent,
+            children: [{ path: 'day', component: DayComponent }],
+          },
         ]),
       ],
     });
@@ -139,5 +144,17 @@ describe('NgxGovukTabs with routes', () => {
     expect(
       links().some((link) => link.getAttribute('aria-selected') === 'true'),
     ).toBe(false);
+  });
+
+  it('resolves relative links again when a route parameter changes', async () => {
+    stubScreen(true);
+    const { harness, links } = await setup('/teams/1');
+    const selected = () =>
+      links().map((link) => link.getAttribute('aria-selected'));
+    expect(selected()).toEqual(['false', 'false']);
+
+    await harness.navigateByUrl('/teams/2/day');
+    harness.detectChanges();
+    expect(selected()).toEqual(['true', 'false']);
   });
 });
