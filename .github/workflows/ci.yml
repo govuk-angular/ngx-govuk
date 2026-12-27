@@ -29,6 +29,8 @@ jobs:
         run: npm run lib:build
       - name: Test the library
         run: npm run lib:test
+      - name: Check the library on each supported version of Angular
+        run: npm run lib:compat
       - name: Test the docs site
         run: npm run website:test
       - name: Test the API extractor
