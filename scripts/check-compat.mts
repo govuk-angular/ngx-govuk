@@ -29,6 +29,12 @@ const VERSIONS: Record<string, { typescript: string }> = {
   '22': { typescript: '~6.0.0' },
 };
 
+/**
+ * Installs the apps, as npm 10, which comes with Node 22, crashes on Vitest's
+ * peer dependencies: "Cannot read properties of null (reading 'edgesOut')".
+ */
+const NPM = ['--yes', 'npm@11'];
+
 interface Target {
   major: string;
   version: string;
@@ -143,7 +149,8 @@ async function check({ major, version }: Target) {
     // Install scripts aren't needed, so don't run them.
     await run(
       app,
-      'npm',
+      'npx',
+      ...NPM,
       'install',
       '--ignore-scripts',
       '--no-audit',
@@ -171,6 +178,9 @@ if (!existsSync(join(LIBRARY, 'package.json'))) {
   console.error('Build the library first: npm run lib:build');
   process.exit(1);
 }
+
+// Fetch npm once first, so the installs don't both fetch it at the same time.
+await run(ROOT, 'npx', ...NPM, '--version');
 
 // One major version at a time, so a small CI machine isn't overloaded.
 for (const major of majors.length ? majors : Object.keys(VERSIONS)) {
