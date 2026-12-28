@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.8.0](https://github.com/govuk-angular/ngx-govuk/compare/v0.7.0...v0.8.0) (2026-12-28)
+
+
+### Features
+
+* support Angular 21 as well as Angular 22 ([2f672b7](https://github.com/govuk-angular/ngx-govuk/commit/2f672b7a3c99a25311a370c656e4e09217abb0f1))
+* support Angular 21 as well as Angular 22 ([19e5df0](https://github.com/govuk-angular/ngx-govuk/commit/19e5df0a7a313d5882d4f29e0099c614d2ae2cc6))
+
+
+### Bug Fixes
+
+* **tabs:** find the open routed tab with the router's `isActive` method ([4148dc1](https://github.com/govuk-angular/ngx-govuk/commit/4148dc1c25da2e7f1e7950ea126a27eb0b5eff93))
+
 ## [0.7.0](https://github.com/tgreyuk/ngx-govuk/compare/v0.6.0...v0.7.0) (2026-11-18)
 
 
