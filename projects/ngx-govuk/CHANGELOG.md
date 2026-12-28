@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/govuk-angular/ngx-govuk/compare/v0.7.0...v0.8.0) (2026-12-28)
+
+
+### Features
+
+* support Angular 21 as well as Angular 22 ([19e5df0](https://github.com/govuk-angular/ngx-govuk/commit/19e5df0a7a313d5882d4f29e0099c614d2ae2cc6))
+
 ## [0.7.0](https://github.com/tgreyuk/ngx-govuk/compare/v0.6.0...v0.7.0) (2026-11-18)
 
 
