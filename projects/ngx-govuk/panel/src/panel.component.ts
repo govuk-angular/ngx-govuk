@@ -1,4 +1,9 @@
-import { Component, contentChild, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  contentChild,
+  input,
+} from '@angular/core';
 import { NgxGovukButtonGroup } from 'ngx-govuk/button';
 
 /**
@@ -13,6 +18,7 @@ import { NgxGovukButtonGroup } from 'ngx-govuk/button';
  */
 @Component({
   selector: 'ngx-govuk-panel',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './panel.component.html',
   host: {
     class: 'govuk-panel',

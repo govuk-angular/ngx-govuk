@@ -1,11 +1,12 @@
 import {
   afterNextRender,
+  booleanAttribute,
+  ChangeDetectionStrategy,
   Component,
   computed,
   ElementRef,
   inject,
   input,
-  booleanAttribute,
 } from '@angular/core';
 import { NgxGovukUtilsService } from 'ngx-govuk';
 
@@ -20,6 +21,7 @@ import { NgxGovukUtilsService } from 'ngx-govuk';
  */
 @Component({
   selector: 'ngx-govuk-notification-banner',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './notification-banner.component.html',
   host: {
     class: 'govuk-notification-banner',

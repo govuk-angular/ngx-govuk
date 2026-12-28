@@ -1,5 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   computed,
   contentChildren,
@@ -22,6 +23,7 @@ import { NgxGovukSummaryList } from './summary-list.directive';
   // row is the div itself rather than an ngx-govuk- element around it.
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'div[ngxGovukSummaryListRow]',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgTemplateOutlet],
   templateUrl: './summary-list-row.component.html',
   host: {

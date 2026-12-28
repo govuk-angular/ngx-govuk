@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 /**
  * Asks users to give feedback about their experience using your service.
@@ -9,6 +9,7 @@ import { Component, input } from '@angular/core';
  */
 @Component({
   selector: 'ngx-govuk-feedback',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './feedback.component.html',
   host: {
     class: 'govuk-feedback govuk-width-container',

@@ -1,4 +1,10 @@
-import { Component, computed, inject, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+} from '@angular/core';
 import { NgxGovukSummaryCard } from './summary-card.component';
 
 /**
@@ -14,6 +20,7 @@ import { NgxGovukSummaryCard } from './summary-card.component';
   // other attributes; the component only adds GOV.UK's class and hidden text.
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'a[ngxGovukSummaryActionLink]',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './summary-action-link.component.html',
   host: { class: 'govuk-link' },
 })

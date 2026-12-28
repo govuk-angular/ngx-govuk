@@ -1,4 +1,9 @@
-import { Component, input, booleanAttribute } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  input,
+} from '@angular/core';
 
 /**
  * The header that tells users they're using a GOV.UK service, with the
@@ -13,6 +18,7 @@ import { Component, input, booleanAttribute } from '@angular/core';
  */
 @Component({
   selector: 'ngx-govuk-header',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './header.component.html',
   host: {
     class: 'govuk-header',

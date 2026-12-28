@@ -1,10 +1,11 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
   Component,
   contentChild,
   Directive,
   input,
-  booleanAttribute,
 } from '@angular/core';
 import { RouterLink, UrlTree } from '@angular/router';
 
@@ -87,6 +88,7 @@ export class NgxGovukFooterMeta {}
  */
 @Component({
   selector: 'ngx-govuk-footer',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgTemplateOutlet, RouterLink],
   templateUrl: './footer.component.html',
   host: {

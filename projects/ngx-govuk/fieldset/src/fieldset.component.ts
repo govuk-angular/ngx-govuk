@@ -1,4 +1,10 @@
-import { Component, computed, input, booleanAttribute } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+} from '@angular/core';
 
 /**
  * Groups related form inputs under a legend, such as the parts of an address.
@@ -13,6 +19,7 @@ import { Component, computed, input, booleanAttribute } from '@angular/core';
  */
 @Component({
   selector: 'ngx-govuk-fieldset',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './fieldset.component.html',
   // Custom elements are inline by default; the fieldset inside is a block.
   styles: ':where(:host:not([hidden])) { display: block; }',

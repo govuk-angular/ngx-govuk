@@ -2,6 +2,7 @@ import { DOCUMENT, Location } from '@angular/common';
 import {
   afterNextRender,
   booleanAttribute,
+  ChangeDetectionStrategy,
   Component,
   DestroyRef,
   ElementRef,
@@ -47,6 +48,7 @@ export interface NgxGovukErrorSummaryItem {
  */
 @Component({
   selector: 'ngx-govuk-error-summary',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './error-summary.component.html',
   host: {
     class: 'govuk-error-summary',

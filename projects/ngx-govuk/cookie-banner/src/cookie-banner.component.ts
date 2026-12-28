@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 /**
  * Asks users whether they accept cookies, and confirms their choice.
@@ -11,6 +11,7 @@ import { Component, input } from '@angular/core';
  */
 @Component({
   selector: 'ngx-govuk-cookie-banner',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './cookie-banner.component.html',
   host: {
     class: 'govuk-cookie-banner',

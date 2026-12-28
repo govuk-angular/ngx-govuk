@@ -1,4 +1,10 @@
-import { Component, computed, contentChildren, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  contentChildren,
+  input,
+} from '@angular/core';
 import { NgxGovukAccordionPanel } from './accordion-panel.component';
 import { NGX_GOVUK_ACCORDION } from './accordion.token';
 
@@ -10,6 +16,7 @@ import { NGX_GOVUK_ACCORDION } from './accordion.token';
  */
 @Component({
   selector: 'ngx-govuk-accordion',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './accordion.component.html',
   host: {
     class: 'govuk-accordion',

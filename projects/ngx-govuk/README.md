@@ -49,11 +49,11 @@ export class ExampleComponent {}
 
 ## Compatibility
 
-| ngx-govuk | Angular | govuk-frontend |
-| --------- | ------- | -------------- |
-| 0.7.x     | ^22.0.0 | ^6.6.0         |
+| ngx-govuk    | Angular              | govuk-frontend |
+| ------------ | -------------------- | -------------- |
+| 0.x (latest) | ^21.0.0 \|\| ^22.0.0 | ^6.6.0         |
 
-Each release supports the current major versions of Angular and govuk-frontend. When a new major version of either comes out, a new ngx-govuk minor release adds support for it and drops the previous one. Until 1.0.0, earlier ngx-govuk versions are not maintained.
+Every release supports all the major versions of Angular that are [active or in long-term support (LTS)](https://angular.dev/reference/releases), from their first release, and is tested with each one. It also supports the current major version of govuk-frontend. When a new major version of either comes out, a new ngx-govuk minor release adds support for it. Until 1.0.0, earlier ngx-govuk versions are not maintained.
 
 ## Contributing
 

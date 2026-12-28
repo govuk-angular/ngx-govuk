@@ -1,5 +1,10 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, contentChildren, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  contentChildren,
+  input,
+} from '@angular/core';
 import { NgxGovukSummaryCardAction } from './summary-card-action.directive';
 
 /**
@@ -13,6 +18,7 @@ import { NgxGovukSummaryCardAction } from './summary-card-action.directive';
  */
 @Component({
   selector: 'ngx-govuk-summary-card',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgTemplateOutlet],
   templateUrl: './summary-card.component.html',
   host: {

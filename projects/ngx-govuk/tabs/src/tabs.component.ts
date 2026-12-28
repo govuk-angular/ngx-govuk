@@ -1,6 +1,7 @@
 import { DOCUMENT, Location } from '@angular/common';
 import {
   afterNextRender,
+  ChangeDetectionStrategy,
   Component,
   computed,
   contentChildren,
@@ -13,18 +14,14 @@ import {
   signal,
   viewChildren,
 } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   ActivatedRoute,
-  containsTree,
   IsActiveMatchOptions,
-  NavigationEnd,
   Router,
   RouterLink,
   UrlTree,
 } from '@angular/router';
 import { NgxGovukUtilsService } from 'ngx-govuk';
-import { filter } from 'rxjs';
 import { NgxGovukTab, NgxGovukTabLink } from './tab.component';
 
 /** GOV.UK Frontend's tablet breakpoint, where the list becomes tabs. */
@@ -63,6 +60,7 @@ const ROUTE_MATCH: IsActiveMatchOptions = {
  */
 @Component({
   selector: 'ngx-govuk-tabs',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink],
   templateUrl: './tabs.component.html',
   host: { class: 'govuk-tabs' },
@@ -112,23 +110,24 @@ export class NgxGovukTabs {
   /** The id of the single panel that routed tabs show their route in. */
   protected panelId = inject(NgxGovukUtilsService).randomId('govuk-tabs-panel');
 
-  private currentUrl = signal<UrlTree | undefined>(undefined);
-
   /**
    * The routed tab whose route is active. Where several are, such as a tab
    * for `''` and one for `day`, the most specific wins.
    */
   private activeIndex = computed(() => {
-    const url = this.currentUrl();
+    // Work this out again after each navigation, as `isActive` isn't a signal
+    // and relative links can resolve differently.
+    this.router.lastSuccessfulNavigation();
     let found = -1;
     let foundLength = -1;
-    if (!url) return found;
     this.tabs().forEach((tab, index) => {
       const link = tab.link();
       if (link === undefined) return;
       const tree = this.urlTree(link);
       const length = this.router.serializeUrl(tree).length;
-      if (containsTree(url, tree, ROUTE_MATCH) && length > foundLength) {
+      // Deprecated for the `isActive` function, which Angular 21.0 doesn't have.
+      const active = this.router.isActive(tree, ROUTE_MATCH);
+      if (active && length > foundLength) {
         found = index;
         foundLength = length;
       }
@@ -161,15 +160,6 @@ export class NgxGovukTabs {
     }
 
     // Routed tabs follow the router's URL.
-    this.currentUrl.set(this.router.parseUrl(this.router.url));
-    this.router.events
-      .pipe(
-        filter((event) => event instanceof NavigationEnd),
-        takeUntilDestroyed(),
-      )
-      .subscribe(() =>
-        this.currentUrl.set(this.router.parseUrl(this.router.url)),
-      );
     effect(() => {
       const index = this.activeIndex();
       if (this.routed() && index >= 0) this.selectedIndex.set(index);

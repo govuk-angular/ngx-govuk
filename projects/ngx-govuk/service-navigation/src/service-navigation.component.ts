@@ -1,6 +1,8 @@
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import {
   afterNextRender,
+  booleanAttribute,
+  ChangeDetectionStrategy,
   Component,
   computed,
   contentChild,
@@ -10,7 +12,6 @@ import {
   inject,
   input,
   signal,
-  booleanAttribute,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, UrlTree } from '@angular/router';
@@ -119,6 +120,7 @@ const TABLET_BREAKPOINT = '40.0625rem';
  */
 @Component({
   selector: 'ngx-govuk-service-navigation',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgTemplateOutlet, RouterLink],
   templateUrl: './service-navigation.component.html',
   styles: ':where(:host:not([hidden])) { display: block; }',

@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 /**
  * Lets users reveal more information under a short summary, which is always
@@ -13,6 +13,7 @@ import { Component, input } from '@angular/core';
   // keeps the native element and all its attributes, as a directive would.
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'details[ngxGovukDetails]',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './details.component.html',
   host: { class: 'govuk-details' },
 })

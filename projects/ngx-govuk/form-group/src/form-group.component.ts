@@ -1,14 +1,15 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
   Component,
-  Renderer2,
   computed,
   contentChild,
   effect,
   inject,
   input,
+  Renderer2,
   signal,
-  booleanAttribute,
 } from '@angular/core';
 import { NGX_GOVUK_FIELD, NgxGovukUtilsService } from 'ngx-govuk';
 import { NgxGovukErrorMessage } from 'ngx-govuk/error-message';
@@ -27,6 +28,7 @@ import { NgxGovukErrorMessage } from 'ngx-govuk/error-message';
  */
 @Component({
   selector: 'ngx-govuk-form-group',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgTemplateOutlet],
   templateUrl: './form-group.component.html',
   host: {

@@ -1,5 +1,11 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, computed, input, numberAttribute } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  numberAttribute,
+} from '@angular/core';
 import { RouterLink, UrlTree } from '@angular/router';
 
 /** A previous or next link in block pagination. */
@@ -33,6 +39,7 @@ type PageItem = { number: number } | { ellipsis: true };
  */
 @Component({
   selector: 'ngx-govuk-pagination',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgTemplateOutlet, RouterLink],
   templateUrl: './pagination.component.html',
   styles: ':where(:host:not([hidden])) { display: block; }',

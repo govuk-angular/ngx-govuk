@@ -1,14 +1,15 @@
 import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
   Component,
   computed,
+  contentChild,
+  effect,
   forwardRef,
   inject,
   input,
   model,
   signal,
-  booleanAttribute,
-  contentChild,
-  effect,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { addErrorSummaryTarget, NgxGovukUtilsService } from 'ngx-govuk';
@@ -52,6 +53,7 @@ const ALL_PARTS: NgxGovukDateInputPart[] = ['day', 'month', 'year'];
  */
 @Component({
   selector: 'ngx-govuk-date-input',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './date-input.component.html',
   host: {
     class: 'govuk-form-group',

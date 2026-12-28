@@ -1,6 +1,7 @@
 import {
-  Component,
   booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
   contentChildren,
   input,
 } from '@angular/core';
@@ -19,6 +20,7 @@ import { NgxGovukBreadcrumbsLinkOutlet } from './breadcrumbs-link-outlet.directi
   // the native element and all its attributes, as a directive would.
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'nav[ngxGovukBreadcrumbs]',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgxGovukBreadcrumbsLinkOutlet],
   templateUrl: './breadcrumbs.component.html',
   host: {

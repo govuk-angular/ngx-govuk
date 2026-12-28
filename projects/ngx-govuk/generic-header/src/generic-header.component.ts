@@ -1,5 +1,10 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, input, booleanAttribute } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  input,
+} from '@angular/core';
 import { RouterLink, UrlTree } from '@angular/router';
 
 /**
@@ -15,6 +20,7 @@ import { RouterLink, UrlTree } from '@angular/router';
  */
 @Component({
   selector: 'ngx-govuk-generic-header',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgTemplateOutlet, RouterLink],
   templateUrl: './generic-header.component.html',
   host: {
