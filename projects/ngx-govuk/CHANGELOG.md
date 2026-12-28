@@ -5,7 +5,6 @@
 
 ### Features
 
-* support Angular 21 as well as Angular 22 ([2f672b7](https://github.com/govuk-angular/ngx-govuk/commit/2f672b7a3c99a25311a370c656e4e09217abb0f1))
 * support Angular 21 as well as Angular 22 ([19e5df0](https://github.com/govuk-angular/ngx-govuk/commit/19e5df0a7a313d5882d4f29e0099c614d2ae2cc6))
 
 
